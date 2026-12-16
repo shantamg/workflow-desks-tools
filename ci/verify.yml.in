@@ -1,0 +1,261 @@
+name: verify
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  desk-1:
+    name: desk (1/5)
+    if: startsWith(github.head_ref, 'tooling/release-train-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Isolate test state
+        run: |
+          home=$(mktemp -d)
+          test -d "$home"
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$home/state" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$home/config" >> "$GITHUB_ENV"
+      - name: Run Desk tests
+        working-directory: desk
+        run: python3 tests/run.py -q --shard 1/5
+  desk-2:
+    name: desk (2/5)
+    if: startsWith(github.head_ref, 'tooling/release-train-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Isolate test state
+        run: |
+          home=$(mktemp -d)
+          test -d "$home"
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$home/state" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$home/config" >> "$GITHUB_ENV"
+      - name: Run Desk tests
+        working-directory: desk
+        run: python3 tests/run.py -q --shard 2/5
+  desk-3:
+    name: desk (3/5)
+    if: startsWith(github.head_ref, 'tooling/release-train-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Isolate test state
+        run: |
+          home=$(mktemp -d)
+          test -d "$home"
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$home/state" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$home/config" >> "$GITHUB_ENV"
+      - name: Run Desk tests
+        working-directory: desk
+        run: python3 tests/run.py -q --shard 3/5
+  desk-4:
+    name: desk (4/5)
+    if: startsWith(github.head_ref, 'tooling/release-train-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Isolate test state
+        run: |
+          home=$(mktemp -d)
+          test -d "$home"
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$home/state" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$home/config" >> "$GITHUB_ENV"
+      - name: Run Desk tests
+        working-directory: desk
+        run: python3 tests/run.py -q --shard 4/5
+  desk-5:
+    name: desk (5/5)
+    if: startsWith(github.head_ref, 'tooling/release-train-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Isolate test state
+        run: |
+          home=$(mktemp -d)
+          test -d "$home"
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$home/state" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$home/config" >> "$GITHUB_ENV"
+      - name: Run Desk tests
+        working-directory: desk
+        run: python3 tests/run.py -q --shard 5/5
+  sweep:
+    if: startsWith(github.head_ref, 'tooling/release-train-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate test state
+        run: |
+          home=$(mktemp -d)
+          test -d "$home"
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$home/state" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$home/config" >> "$GITHUB_ENV"
+      - run: python3 -m unittest discover -s tests -q
+        working-directory: sweep
+  tooling-sync:
+    if: startsWith(github.head_ref, 'tooling/release-train-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate test state
+        run: |
+          home=$(mktemp -d)
+          test -d "$home"
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$home/state" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$home/config" >> "$GITHUB_ENV"
+      - run: python3 -m unittest discover -s tests -q
+        working-directory: tooling-sync
+  portal:
+    if: startsWith(github.head_ref, 'tooling/release-train-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Isolate test state
+        run: |
+          home=$(mktemp -d)
+          test -d "$home"
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$home/state" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$home/config" >> "$GITHUB_ENV"
+      - name: Install Portal test dependency
+        run: python3 -m pip install 'cryptography==41.0.7'
+      - run: python3 -m unittest discover -s tests -q
+        working-directory: portal
+  full:
+    name: verify/full-suite
+    needs: [desk-1, desk-2, desk-3, desk-4, desk-5, sweep, tooling-sync, portal]
+    # Not always(): a cancelled run must not keep this job alive. It still runs, and fails, when a suite job failed.
+    if: ${{ !cancelled() && startsWith(github.head_ref, 'tooling/release-train-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every test job to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"
+  smoke:
+    name: smoke (not the full suite)
+    if: ${{ !startsWith(github.head_ref, 'tooling/release-train-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolate test state
+        run: |
+          home=$(mktemp -d)
+          test -d "$home"
+          echo "HOME=$home" >> "$GITHUB_ENV"
+          echo "XDG_STATE_HOME=$home/state" >> "$GITHUB_ENV"
+          echo "XDG_CONFIG_HOME=$home/config" >> "$GITHUB_ENV"
+      - name: Syntax, imports, sweep, tooling-sync, the desk modules that guard merging
+        run: |
+          set -ex
+          python3 -m compileall -q desk sweep tooling-sync portal
+          for tool in desk/desk.py sweep/sweep.py tooling-sync/tooling_sync.py portal/portal.py; do
+            python3 -c 'import importlib.util as u, sys; s = u.spec_from_file_location("smoke_import", sys.argv[1]); s.loader.exec_module(u.module_from_spec(s))' "$tool"
+          done
+          (cd sweep && python3 -m unittest discover -s tests -q)
+          (cd tooling-sync && python3 -m unittest discover -s tests -q)
+          (cd desk && python3 tests/run.py -q test_merge_path test_approval test_worker_protocol test_gh_check)
+  tests:
+    name: verify/tests
+    needs: [full, smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      # The only passing cases: on a release train the full suite succeeded and the smoke was skipped;
+      # on any other PR the full suite was skipped and the smoke succeeded.
+      - name: Say which result this is and require it
+        env:
+          MODE: ${{ startsWith(github.head_ref, 'tooling/release-train-') && 'full' || 'smoke' }}
+          FULL: ${{ needs.full.result }}
+          SMOKE: ${{ needs.smoke.result }}
+        run: |
+          case "$MODE:$FULL:$SMOKE" in
+            full:success:skipped) echo "verify/tests on this commit: FULL SUITE passed." >> "$GITHUB_STEP_SUMMARY" ;;
+            smoke:skipped:success) echo "verify/tests on this commit: SMOKE ONLY passed. The full suite did not run here." >> "$GITHUB_STEP_SUMMARY" ;;
+            *) echo "verify/tests on this commit: FAILED (mode $MODE, full suite $FULL, smoke $SMOKE)." >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
+          esac

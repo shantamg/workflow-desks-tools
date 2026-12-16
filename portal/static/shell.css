@@ -1,0 +1,73 @@
+/* ---- the shared shell (static/shell.css, appended to /style.css): action bar, dialogs, Queue rows, wide layout */
+header{flex-wrap:wrap;gap:8px 12px}
+.tabs{margin-left:auto}
+.actions{display:flex;gap:6px;flex:1 1 100%;order:3}
+.actions .act{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--fg);font-weight:600;font-size:15px;text-decoration:none}
+.actions .act[data-open=search-sheet]{flex:2;justify-content:flex-start;color:var(--muted);font-weight:500}
+@media (min-width:760px){.actions{flex:0 1 auto;order:0;margin-left:16px}.actions .act{flex:none}.actions .act[data-open=search-sheet]{min-width:240px}.tabs{margin-left:0}}
+/* the one item dialog (Flow's sheet dialog) and the action dialogs: the same frame */
+.fsheet,.asheet{width:min(100vw,660px);max-width:100vw;max-height:min(100dvh,900px);margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--fg);overflow:hidden}
+.fsheet::backdrop,.asheet::backdrop{background:rgba(0,0,0,.45)}
+.fs-in{display:flex;flex-direction:column;max-height:min(100dvh,900px)}
+.fs-bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.fs-bar h2{margin:0;font-size:17px}
+.fs-sp{flex:1}
+.fs-body{flex:1;min-height:120px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+a.fs-close{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--accent);border-radius:12px;text-decoration:none;font-weight:600}
+@media (max-width:759px){
+.fsheet,.asheet{width:100vw;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
+.fs-in{height:100%;max-height:none}
+.fs-bar{padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+}
+/* without the script a dialog opens as the address's target */
+html:not(.js) dialog.asheet:target{display:block;position:static;width:auto;height:auto;margin:12px auto;max-width:660px}
+/* a sheet's content, in the dialog or on its own page */
+.sheetpage{padding:14px 16px;margin-top:6px;max-width:720px}
+.sheet{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.skick{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c,var(--muted))}
+.sheet h2{margin:0 0 10px;font-size:19px;line-height:1.3}
+.sact{margin:10px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
+.facts{margin:8px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px}
+.facts>div{display:contents}
+.facts dt{font-size:13px;color:var(--muted);padding-top:2px}
+.facts dd{margin:0;min-width:0}
+.snote{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.fsheet .qlist,.sheetpage .qlist,#sout .qlist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.fsheet .row,.sheetpage .row,#sout .row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));border-radius:10px;background:var(--soft);color:var(--fg);text-decoration:none;font-size:14px;line-height:1.35}
+.fsheet .rtitle,.sheetpage .rtitle,#sout .rtitle{flex:1 1 180px;min-width:0}
+.fsheet .rmeta,.sheetpage .rmeta,#sout .rmeta{font-size:12px;color:var(--muted)}
+.fsheet .pri,.sheetpage .pri{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:6px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+/* the item: the question and its answer form */
+.item .fromrow{display:flex;align-items:flex-start;gap:8px}
+.item .from{flex:1;margin:0 0 8px}
+.item .ilevel{margin:0 0 8px}
+.item .opts{display:flex;flex-direction:column;gap:8px}
+.item .opts button{text-align:left}
+.umarked{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.umarked p{margin:0;flex:1}
+.ierr{margin:10px 0 0;color:var(--err);font-weight:600}
+.ireceipt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.item.answered .rows{list-style:none;margin:0 0 12px;padding:0}
+/* search */
+.sform{display:flex;gap:8px}
+.sform input{flex:1;min-width:0;min-height:44px;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
+.skind{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.sempty{margin:14px 2px 4px;font-weight:600}
+.rsnip{flex:1 1 100%;font-size:13px;color:var(--muted)}
+.coverage{margin:12px 2px 0;font-size:13px;color:var(--muted)}
+/* Queue: a row is a link to its item */
+a.qlink{display:flex;align-items:flex-start;gap:10px;min-height:52px;padding:12px 14px;color:inherit;text-decoration:none}
+a.qlink:hover .title{text-decoration:underline}
+#needed-by .commitment{border-left:4px solid var(--accent)}
+#needed-by .commitment.tentative{border-left-color:var(--warn)}
+.commitment-time{color:var(--accent);font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.commitment.tentative .commitment-time{color:var(--warn)}
+#needed-by .commitment .title{display:block;overflow:visible;overflow-wrap:anywhere}
+/* wide screens: use the room (owner 2026-12-06) */
+@media (min-width:1100px){
+body:not(.flowpage) main{max-width:1180px}
+#waiting{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:0 14px;align-items:start}
+#waiting>h2,#waiting>.hint,#waiting>.empty,#waiting>#gm{grid-column:1/-1}
+#more-below,#answers,#urgent,#when,#due{max-width:760px}
+}

@@ -1,0 +1,2 @@
+<command-name>sample</command-name>
+blue

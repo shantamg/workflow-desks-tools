@@ -1,0 +1,46 @@
+{
+  "place": "none",
+  "title": "Session links",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 40,
+    "width": 600,
+    "height": 0.6
+  },
+  "link_handlers": [
+    {
+      "kind": "url",
+      "pattern": "(?i)^herdr://[^/\\s]+"
+    },
+    {
+      "kind": "url",
+      "pattern": "(?i)^https?://herdr\\.invalid/[^/\\s]+"
+    }
+  ],
+  "palette": [
+    {
+      "title": "Go to session…",
+      "command": "mod.open",
+      "args": {
+        "name": "session-link"
+      },
+      "words": "session terminal agent jump focus id herdr link"
+    },
+    {
+      "title": "Session: Back",
+      "command": "session-link.back",
+      "words": "session terminal agent history browser back previous return"
+    },
+    {
+      "title": "Session: Forward",
+      "command": "session-link.forward",
+      "words": "session terminal agent history browser forward next"
+    },
+    {
+      "title": "Session: History…",
+      "command": "session-link.history",
+      "words": "session terminal agent history browser recent list"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Print a clickable reference to a Herdr terminal.
+
+  session-ref                 this terminal ($HC_TERMINAL_ID)
+  session-ref t5b             a terminal on this machine, by id or name
+  session-ref model-node/t6x     a terminal on another machine
+  session-ref --url ...       only the link
+
+Prints: Space / name (machine/id) https://herdr.invalid/machine/id
+Cmd-click the link in the Herdr app (flow layout, session-link mod) to go to
+that terminal. "mac" names the Mac. On another machine, set HERDR_MACHINE to
+the name the Mac gives it (`hc machine ls`); its host name also works.
+"""
+import json
+import os
+import platform
+import socket
+import subprocess
+import sys
+
+BASE = "https://herdr.invalid/"
+
+
+def here():
+    if os.environ.get("HERDR_MACHINE"):
+        return os.environ["HERDR_MACHINE"]
+    if platform.system() == "Darwin":
+        return "mac"
+    return socket.gethostname().split(".")[0]
+
+
+def live_terminals():
+    out = subprocess.run(["hc", "ls", "--json"], capture_output=True, text=True, check=True).stdout
+    return [t for t in json.loads(out).get("terminals", []) if t.get("state") == "live"]
+
+
+def find(want, terminals):
+    if "/" in want:
+        machine, key = want.rsplit("/", 1)
+        if machine in ("mac", "local", "localhost", here()):
+            want, machine = key, None
+    else:
+        machine, key = None, want
+    on = lambda t: (t["address"].rsplit("/", 1)[0] if "/" in t["address"] else None) == machine
+    hits = [t for t in terminals if on(t) and (t["address"].rsplit("/", 1)[-1] == key or t.get("name") == key)]
+    if machine is None and not hits:
+        hits = [t for t in terminals if t["address"].rsplit("/", 1)[-1] == key or t.get("name") == key]
+    return hits
+
+
+def main(argv):
+    only_url = "--url" in argv
+    args = [a for a in argv if a != "--url"]
+    if args and args[0] in ("-h", "--help"):
+        print(__doc__.strip())
+        return 0
+    want = args[0] if args else os.environ.get("HC_TERMINAL_ID")
+    if not want:
+        print("session-ref: not inside an hc terminal; name one (t5b or model-node/t6x)", file=sys.stderr)
+        return 2
+    hits = find(want, live_terminals())
+    if len(hits) != 1:
+        what = "no live terminal" if not hits else f"{len(hits)} terminals ({', '.join(t['address'] for t in hits[:4])})"
+        print(f"session-ref: {want}: {what}", file=sys.stderr)
+        return 1
+    t = hits[0]
+    address = t["address"] if "/" in t["address"] else f"{here()}/{t['address']}"
+    url = BASE + address
+    if only_url:
+        print(url)
+        return 0
+    where = t.get("where") or ""
+    space = where.split(" / ", 1)[0] if where else ""
+    name = t.get("name") or (where.split(" / ", 1)[1] if " / " in where else "") or t.get("agent") or "terminal"
+    title = f"{space} / {name}" if space else name
+    print(f"{title} ({address}) {url}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        print(f"session-ref: hc ls failed: {e}", file=sys.stderr)
+        sys.exit(1)
