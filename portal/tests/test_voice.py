@@ -17,7 +17,7 @@ import test_portal as tp  # noqa: E402  (sets sys.path and loads portal and desk
 
 portal, desk = tp.portal, tp.desk
 import voice
-voice.PACIFIC = "PST8PDT"  # noqa: E402
+voice.PACIFIC = "America/Tijuana"  # noqa: E402
   # noqa: E402
 
 M4A = b"\x00\x00\x00\x18ftypM4A \x00\x00\x00\x00isommp42" + b"\x5a" * 4000

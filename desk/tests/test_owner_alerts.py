@@ -62,7 +62,7 @@ class LevelRules(IsolatedCase):
                          [False, True, True, True, False, False])
         self.assertTrue(desk.in_quiet_hours(at(12, 30), {"timezone": "UTC", "quiet_hours": "12-13"}))
         self.assertFalse(desk.in_quiet_hours(at(3), {"timezone": "UTC", "quiet_hours": ""}))
-        la = {"timezone": "PST8PDT"}
+        la = {"timezone": "America/Tijuana"}
         self.assertEqual((desk.in_quiet_hours(at(6), la), desk.in_quiet_hours(at(15), la)), (True, False))
 
     def test_alert_keys_fit_alert_owner(self):
@@ -281,7 +281,7 @@ class P1Alerts(taw.WatchPasses):
         from unittest import mock
         from zoneinfo import ZoneInfo
         self.config(quiet_hours="22:00-07:00")
-        la_23 = int(dt.datetime(2026, 12, 7, 23, 0, tzinfo=ZoneInfo("PST8PDT")).timestamp() * 1000)
+        la_23 = int(dt.datetime(2026, 12, 7, 23, 0, tzinfo=ZoneInfo("America/Tijuana")).timestamp() * 1000)
         self.assertEqual(dt.datetime.fromtimestamp(la_23 / 1000, dt.timezone.utc).hour, 7)
         self.assertTrue(desk.in_quiet_hours(la_23, desk.alert_config()))
         self.assertFalse(desk.in_quiet_hours(la_23 + 9 * HOUR, desk.alert_config()))

@@ -28,7 +28,7 @@ spec = importlib.util.spec_from_file_location("desk", HERE.parent.parent / "desk
 desk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(desk)
 
-portal.OWNER_TZ = "PST8PDT"
+portal.OWNER_TZ = "America/Tijuana"
 OWNER = "casey@example.invalid"
 MAC, IPHONE, BOT = "192.0.2.1", "192.0.2.3", "192.0.2.4"
 ORIGIN = "https://node1.example.invalid"

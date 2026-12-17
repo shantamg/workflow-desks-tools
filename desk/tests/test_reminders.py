@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from test_desk import IsolatedCase, TmpCase, call, desk
 
-LA = ZoneInfo("PST8PDT")
+LA = ZoneInfo("America/Tijuana")
 ID1, ID2, ID3 = "a1" * 12, "b2" * 12, "c3" * 12
 
 
