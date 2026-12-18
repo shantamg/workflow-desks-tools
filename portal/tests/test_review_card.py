@@ -179,10 +179,10 @@ class MeetingsGroup(Card):
         mid = "2026-12-08/observatory-prep"
         commitments = [
             ("I’ll pack the spare lens by tomorrow at 8:30 AM Pacific.",
-             {"due_date": "2026-12-09", "time": "08:30", "timezone": "PST8PDT",
+             {"due_date": "2026-12-09", "time": "08:30", "timezone": "America/Tijuana",
               "certainty": "firm", "owner_attention": True}),
             ("I’ll check the dome tomorrow, tentatively at 10 AM Pacific.",
-             {"event_date": "2026-12-09", "time": "10:00", "timezone": "PST8PDT",
+             {"event_date": "2026-12-09", "time": "10:00", "timezone": "America/Tijuana",
               "certainty": "tentative", "owner_attention": True}),
             ("I’ll write up the maintenance notes.", {}),
             ("I’ll close the dome tomorrow morning.", {"event_date": "2026-12-09"}),
@@ -213,8 +213,8 @@ class MeetingsGroup(Card):
             section = page.split('id="needed-by"', 1)[1].split("</section>", 1)[0]
             self.assertLess(section.index("Earlier deadline"), section.index("pack the spare lens"))
             self.assertLess(section.index("pack the spare lens"), section.index("check the dome"))
-            self.assertIn('class="commitment-time">Due 2026-12-09 08:30 PST8PDT</strong>', section)
-            self.assertIn('class="commitment-time">Tentative · Event 2026-12-09 10:00 PST8PDT</strong>', section)
+            self.assertIn('class="commitment-time">Due 2026-12-09 08:30 America/Tijuana</strong>', section)
+            self.assertIn('class="commitment-time">Tentative · Event 2026-12-09 10:00 America/Tijuana</strong>', section)
             self.assertLess(section.index("Due 2026-12-09"), section.index('class="title">I’ll pack the spare lens'))
             self.assertLess(section.index("Tentative · Event 2026-12-09"), section.index('class="title">I’ll check the dome'))
             self.assertNotIn("maintenance notes", section)

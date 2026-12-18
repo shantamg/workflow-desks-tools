@@ -10,7 +10,7 @@ import test_asks_watch as taw
 from test_desk import IsolatedCase, call, desk
 
 HOUR = 3_600_000
-LA = ZoneInfo("PST8PDT")
+LA = ZoneInfo("America/Tijuana")
 
 
 def at(day, h, m=0):

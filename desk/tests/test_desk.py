@@ -225,7 +225,7 @@ def make_repo_with_worktree(root):
 
 
 
-desk.OWNER_TZ = 'PST8PDT'
+desk.OWNER_TZ = 'America/Tijuana'
 desk.GITHUB_OWNER = "demo-org"
 desk.VERIFIER_BOT = "demo-review[bot]"
 desk.MERGE_REPOS = {
